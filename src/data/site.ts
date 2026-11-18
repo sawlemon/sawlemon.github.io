@@ -65,11 +65,11 @@ export const interestGroups = [
 export const projects: Project[] = [
   {
     title: 'LLM Report Card',
-    description: 'A Markdown-driven report card of first-hand observations on LLM models and harnesses — not benchmarks. One Markdown file is the source of truth; the site validates it at build time and renders filterable model and harness views.',
+    description: 'A Markdown-driven report card of first-hand observations on LLM models and harnesses — not benchmarks. One Markdown file is the source of truth, validated at build time. Pick a model, harness and effort for the task at hand, flip through model cards, compare two models head to head, and see what 30 days of real token usage cost.',
     tags: ['LLM evaluation', 'React', 'Vite', 'GitHub Pages'],
     preview: {
       src: '/images/llm-report-card-preview.jpg',
-      alt: 'LLM Report Card dashboard showing the provider index, search and aspect filters, and model report cards',
+      alt: 'LLM Report Card home view asking what we are building today, with task buttons and a slot-machine style picker that suggests a model, harness, effort level and role',
       width: 2880,
       height: 1620
     },
