@@ -19,13 +19,16 @@ import { fileURLToPath } from 'node:url';
 import {
   classifyStatus,
   isMonthDetail,
+  isSearchSummary,
   isYearDetail,
   buildMonthUrl,
   buildYearUrl,
+  monthTemplateFromYearTemplate,
   pickYearTemplate,
   redactUrl,
   switchTargets,
-  yearOptions
+  yearOptions,
+  yearsFromSearchPayload
 } from './replay-protocol.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -89,71 +92,32 @@ export function createAppleReplayAdapter({
         if (!authorized) throw new Error('timed out waiting for Apple Music login');
         logger.log('      logged in ✓');
 
-        // The home page fetches the current month's detail on load. Wait for
-        // it; reload once if the app is slow.
+        // The home page fetches summaries on load. The pre-2026 app fetched
+        // a month detail; the redesigned app fetches year details and
+        // search listings instead (month details are derived from the
+        // chosen year template below). Wait for any of them; reload once
+        // if the app is slow.
         logger.log('[acquire] capturing the app’s own API request templates …');
-        for (let i = 0; i < 30 && !seen.some((r) => isMonthDetail(r.url)); i++) {
+        const hasUsableRequest = () =>
+          seen.some((r) => isMonthDetail(r.url) || isYearDetail(r.url) || isSearchSummary(r.url));
+        for (let i = 0; i < 30 && !hasUsableRequest(); i++) {
           await sleep(1000);
         }
-        let monthReq = seen.find((r) => isMonthDetail(r.url));
-        if (!monthReq) {
+        if (!hasUsableRequest()) {
           await page.reload({ waitUntil: 'domcontentloaded' });
-          for (let i = 0; i < 60 && !seen.some((r) => isMonthDetail(r.url)); i++) {
+          for (let i = 0; i < 60 && !hasUsableRequest(); i++) {
             await sleep(1000);
           }
-          monthReq = seen.find((r) => isMonthDetail(r.url));
         }
-        if (!monthReq) {
-          throw new Error('the Replay app never fetched a month summary — is the page loading correctly?');
+        const monthReq = seen.find((r) => isMonthDetail(r.url));
+        const anyReq =
+          monthReq || seen.find((r) => isYearDetail(r.url)) || seen.find((r) => isSearchSummary(r.url));
+        if (!anyReq) {
+          throw new Error('the Replay app never fetched a summary — is the page loading correctly?');
         }
-        const monthTemplate = monthReq.url;
-        const headers = monthReq.headers;
-        logger.log('      month template ✓');
-
-        // The year dropdown renders a moment after the data loads; poll for it.
-        let yearSelect = null;
-        for (let i = 0; i < 40 && !yearSelect; i++) {
-          for (const sel of await page.locator('select').all()) {
-            const opts = await sel.locator('option').allTextContents().catch(() => []);
-            if (opts.some((o) => /^\d{4}$/.test(o.trim()))) {
-              yearSelect = sel;
-              break;
-            }
-          }
-          if (!yearSelect) await sleep(1500);
-        }
-        if (!yearSelect) {
-          throw new Error('no year dropdown found on the Replay page — Apple may have changed the Replay UI');
-        }
-        const options = (await yearSelect.locator('option').allTextContents()).map((o) => o.trim());
-        const current = (await yearSelect.inputValue().catch(() => '')) || options[0];
-        const { target, alt } = switchTargets(options, current);
-        if (!target) {
-          throw new Error('year dropdown has no other year to switch to — nothing to capture');
-        }
-        const beforeYears = seen.filter((r) => isYearDetail(r.url)).length;
-        try {
-          await yearSelect.selectOption({ label: target });
-        } catch (e) {
-          throw new Error(`selecting year "${target}" in the dropdown failed: ${e.message.split('\n')[0]}`);
-        }
-        await sleep(8000);
-        let yearReqs = seen.filter((r) => isYearDetail(r.url));
-        if (yearReqs.length === beforeYears && alt) {
-          await yearSelect.selectOption({ label: alt }).catch(() => {});
-          await sleep(12000);
-          yearReqs = seen.filter((r) => isYearDetail(r.url));
-        }
-        if (yearReqs.length === beforeYears) {
-          throw new Error('switching year did not trigger a year-detail request — Apple may have changed the Replay UI');
-        }
-        // Unique query-param sets across the year requests, most recent first.
-        const yearTemplates = [...new Set(yearReqs.map((r) => r.url.replace(/year-\d{4}/, 'year-ID')))];
-        logger.log(`      year template(s): ${yearTemplates.length} ✓`);
-
-        const years = yearOptions(options);
-        if (!years.length) throw new Error('could not read available years from the year dropdown');
-        logger.log('      available years:', years.join(', '));
+        let monthTemplate = monthReq?.url ?? null;
+        const headers = anyReq.headers;
+        if (monthTemplate) logger.log('      month template ✓');
 
         const fetchInPage = (url) =>
           page.evaluate(
@@ -168,6 +132,76 @@ export function createAppleReplayAdapter({
             },
             { url, headers }
           );
+
+        // The year dropdown renders a moment after the data loads; poll for
+        // it. The redesigned app has no dropdown: it already fetched the
+        // current year detail and a search listing on load, so poll only
+        // briefly in that case.
+        const hasYearAndSearch =
+          seen.some((r) => isYearDetail(r.url)) && seen.some((r) => isSearchSummary(r.url));
+        let yearSelect = null;
+        for (let i = 0; i < (hasYearAndSearch ? 10 : 40) && !yearSelect; i++) {
+          for (const sel of await page.locator('select').all()) {
+            const opts = await sel.locator('option').allTextContents().catch(() => []);
+            if (opts.some((o) => /^\d{4}$/.test(o.trim()))) {
+              yearSelect = sel;
+              break;
+            }
+          }
+          if (!yearSelect) await sleep(1500);
+        }
+
+        let yearTemplates;
+        let years;
+        if (yearSelect) {
+          const options = (await yearSelect.locator('option').allTextContents()).map((o) => o.trim());
+          const current = (await yearSelect.inputValue().catch(() => '')) || options[0];
+          const { target, alt } = switchTargets(options, current);
+          if (!target) {
+            throw new Error('year dropdown has no other year to switch to — nothing to capture');
+          }
+          const beforeYears = seen.filter((r) => isYearDetail(r.url)).length;
+          try {
+            await yearSelect.selectOption({ label: target });
+          } catch (e) {
+            throw new Error(`selecting year "${target}" in the dropdown failed: ${e.message.split('\n')[0]}`);
+          }
+          await sleep(8000);
+          let yearReqs = seen.filter((r) => isYearDetail(r.url));
+          if (yearReqs.length === beforeYears && alt) {
+            await yearSelect.selectOption({ label: alt }).catch(() => {});
+            await sleep(12000);
+            yearReqs = seen.filter((r) => isYearDetail(r.url));
+          }
+          if (yearReqs.length === beforeYears) {
+            throw new Error('switching year did not trigger a year-detail request — Apple may have changed the Replay UI');
+          }
+          // Unique query-param sets across the year requests, most recent first.
+          yearTemplates = [...new Set(yearReqs.map((r) => r.url.replace(/year-\d{4}/, 'year-ID')))];
+          years = yearOptions(options);
+          if (!years.length) throw new Error('could not read available years from the year dropdown');
+        } else {
+          // Redesigned app: year details were captured on load and the
+          // available years come from the search listing it already made.
+          const yearReqs = seen.filter((r) => isYearDetail(r.url));
+          if (!yearReqs.length) {
+            throw new Error('no year dropdown and no year-detail request captured — Apple may have changed the Replay UI');
+          }
+          yearTemplates = [...new Set(yearReqs.map((r) => r.url.replace(/year-\d{4}/, 'year-ID')))];
+          const searchReq =
+            seen.find((r) => isSearchSummary(r.url) && /period=year/.test(r.url)) ||
+            seen.find((r) => isSearchSummary(r.url));
+          if (searchReq) {
+            const res = await fetchInPage(searchReq.url);
+            years = yearsFromSearchPayload(res.json);
+          }
+          if (!years?.length) {
+            years = [...new Set(yearReqs.map((r) => /year-(\d{4})/.exec(r.url)?.[1]).filter(Boolean))];
+          }
+          if (!years.length) throw new Error('could not read available years from the Replay search listing');
+        }
+        logger.log(`      year template(s): ${yearTemplates.length} ✓`);
+        logger.log('      available years:', years.join(', '));
 
         // Fetch with bounded retries for transient statuses (429/5xx/network).
         const fetchWithRetries = async (url) => {
@@ -189,6 +223,13 @@ export function createAppleReplayAdapter({
         });
         if (!chosenYearTemplate) {
           throw new Error('no year-template returned a resources map — Apple may have changed the API');
+        }
+        if (!monthTemplate) {
+          monthTemplate = monthTemplateFromYearTemplate(chosenYearTemplate);
+          if (!monthTemplate) {
+            throw new Error('could not derive a month template from the year template — Apple may have changed the API');
+          }
+          logger.log('      month template ✓ (derived from year template)');
         }
 
         // Fetch every year summary. A 404 year is recorded absent (warning);

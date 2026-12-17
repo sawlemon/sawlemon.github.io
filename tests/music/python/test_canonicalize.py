@@ -20,6 +20,7 @@ from canonicalize import (  # noqa: E402
     canonicalize,
     month_entry,
     pick_playlist,
+    top_artists,
     top_songs,
 )
 
@@ -187,6 +188,30 @@ class CanonicalizeTest(unittest.TestCase):
         self.assertEqual(entry["label"], "Jan")
         self.assertEqual(entry["minutes"], 75)
         self.assertEqual(entry["artists"][0]["name"], "Fake Artist A")
+
+    def test_month_entry_excludes_foreign_period_summaries(self):
+        # Replay bundles the previous year's top artist into month payloads;
+        # it must never outrank the month's own artists.
+        payload = load_json(os.path.join(RAW, "month-2024-01.json"))
+        payload["resources"]["artist-period-summaries"]["year-2023-artist-999"] = {
+            "id": "year-2023-artist-999",
+            "attributes": {"listenTimeInMinutes": 9999},
+            "relationships": {"artist": {"data": [{"id": "a2"}]}},
+        }
+        entry, errors = month_entry(payload, "2024", 1)
+        self.assertEqual(errors, [])
+        self.assertEqual([a["name"] for a in entry["artists"]], ["Fake Artist A", "Fake Artist B"])
+
+    def test_year_tops_exclude_foreign_period_summaries(self):
+        resources = load_json(os.path.join(RAW, "year-2024.json"))["resources"]
+        resources["artist-period-summaries"]["year-2023-artist-999"] = {
+            "id": "year-2023-artist-999",
+            "attributes": {"listenTimeInMinutes": 9999, "playCount": 9999},
+            "relationships": {"artist": {"data": [{"id": "a1"}]}},
+        }
+        tops = top_artists(resources, ("year", 2024, None))
+        self.assertEqual(tops[0]["minutes"], 120)
+        self.assertTrue(all(t["minutes"] < 9999 for t in tops))
 
     def test_month_entry_invalid_month_marker_is_error(self):
         payload = load_json(os.path.join(FIXTURES, "malformed", "invalid-month.json"))

@@ -4,10 +4,13 @@ import {
   buildMonthUrl,
   buildYearUrl,
   classifyStatus,
+  isSearchSummary,
+  monthTemplateFromYearTemplate,
   pickYearTemplate,
   redactUrl,
   switchTargets,
-  yearOptions
+  yearOptions,
+  yearsFromSearchPayload
 } from '../../../scripts/music-pipeline/acquisition/replay-protocol.mjs';
 
 test('classifies Replay response statuses', () => {
@@ -51,6 +54,25 @@ test('falls back to the first template with resources', async () => {
   const chosen = await pickYearTemplate(['one', 'two'], async () => ({ status: 200, json: { resources: { artists: {} } } }));
   assert.equal(chosen, 'one');
   assert.equal(await pickYearTemplate(['one'], async () => ({ status: 500, json: null })), null);
+});
+
+test('derives a month template from a year template (redesigned app)', () => {
+  const year = 'https://amp-api.music.apple.com/v1/me/music-summaries/year-ID?views=all';
+  const derived = monthTemplateFromYearTemplate(year);
+  assert.equal(derived, 'https://amp-api.music.apple.com/v1/me/music-summaries/month-2024-1?views=all');
+  assert.equal(buildMonthUrl(derived, '2026', 11), 'https://amp-api.music.apple.com/v1/me/music-summaries/month-2026-11?views=all');
+  assert.equal(monthTemplateFromYearTemplate('https://amp-api.music.apple.com/v1/me/music-summaries/year-2026?views=all'),
+    'https://amp-api.music.apple.com/v1/me/music-summaries/month-2024-1?views=all');
+  assert.equal(monthTemplateFromYearTemplate('https://example.com/nope'), null);
+  assert.equal(isSearchSummary('https://amp-api.music.apple.com/v1/me/music-summaries/search?period=year'), true);
+  assert.equal(isSearchSummary(year), false);
+});
+
+test('reads available years from a search listing payload', () => {
+  const payload = { data: [{ id: 'all-time' }, { id: 'year-2026' }, { id: 'year-2025' }, { id: 'year-2026' }] };
+  assert.deepEqual(yearsFromSearchPayload(payload), ['2026', '2025']);
+  assert.deepEqual(yearsFromSearchPayload(null), []);
+  assert.deepEqual(yearsFromSearchPayload({ data: 'nope' }), []);
 });
 
 test('chooses year-switch retry targets and filters options', () => {

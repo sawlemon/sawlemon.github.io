@@ -15,6 +15,31 @@ export const SUMMARY_REQUEST_RE = /amp-api[^/]*\.music\.apple\.com\/v1\/me\/musi
 
 export const isMonthDetail = (url) => /music-summaries\/month-\d+-\d+\?/.test(url);
 export const isYearDetail = (url) => /music-summaries\/year-\d{4}\?/.test(url);
+export const isSearchSummary = (url) => /music-summaries\/search\?/.test(url);
+
+/**
+ * Derives a month template from a year template. The redesigned Replay app
+ * (2026) no longer fetches a month detail on load, but the month endpoint
+ * still answers when addressed with the year template's own query params.
+ * The placeholder digits are arbitrary: buildMonthUrl replaces them.
+ */
+export function monthTemplateFromYearTemplate(template) {
+  if (!/year-(?:ID|\d{4})/.test(template)) return null;
+  return template.replace(/year-(?:ID|\d{4})/, 'month-2024-1');
+}
+
+/**
+ * Year labels from a `music-summaries/search?period=year` payload, whose
+ * data ids look like `year-2026` (plus a non-year `all-time` entry). This
+ * replaces the year dropdown the redesigned app no longer renders.
+ */
+export function yearsFromSearchPayload(payload) {
+  const ids = Array.isArray(payload?.data) ? payload.data.map((d) => d?.id) : [];
+  const years = ids
+    .map((id) => /^year-(\d{4})$/.exec(String(id ?? ''))?.[1])
+    .filter(Boolean);
+  return [...new Set(years)];
+}
 
 /** Redacted form of a request URL: origin + path, never the query string. */
 export function redactUrl(url) {

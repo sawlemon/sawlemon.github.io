@@ -32,8 +32,10 @@ Month state boundary: every month is exactly one of three states.
   payload contradicts the acquisition contract.
 """
 import argparse
+import base64
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import date
@@ -41,6 +43,42 @@ from datetime import date
 from raw_io import ManifestReader, RawInputError, open_input
 
 MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+_PERIOD_ID_RE = re.compile(r"^(month|year)-(\d{4})(?:-(\d{1,2}))?-")
+
+
+def _summary_period(summary_id):
+    """Period encoded in a period-summary id, e.g. ('month', 2026, 11).
+
+    Apple ids are the plain form (`month-2026-11-artist-…`) or its base64
+    encoding. Returns None when neither form carries a period (legacy or
+    fixture ids), in which case the summary is treated as belonging.
+    """
+    sid = str(summary_id or "")
+    candidates = [sid]
+    padded = sid + "=" * (-len(sid) % 4)
+    try:
+        candidates.append(base64.b64decode(padded).decode("utf-8"))
+    except Exception:
+        pass
+    for candidate in candidates:
+        match = _PERIOD_ID_RE.match(candidate)
+        if match:
+            month = int(match.group(3)) if match.group(3) is not None else None
+            return (match.group(1), int(match.group(2)), month)
+    return None
+
+
+def _in_period(summary_id, expected):
+    """True unless the id verifiably belongs to a different period.
+
+    Replay payloads bundle the previous year's top artist/song/album
+    alongside the requested period's summaries (milestone comparisons);
+    those foreign summaries must never outrank the period's own data.
+    """
+    period = _summary_period(summary_id)
+    return period is None or period == expected
 
 
 def artwork_url(template, size=200):
@@ -119,9 +157,11 @@ def album_entry(resources, summary):
     }
 
 
-def _ranked(resources, summaries_key, entry_fn, metric):
+def _ranked(resources, summaries_key, entry_fn, metric, expected_period=None):
     entries = []
-    for summary in (resources.get(summaries_key) or {}).values():
+    for summary_id, summary in (resources.get(summaries_key) or {}).items():
+        if expected_period is not None and not _in_period(summary_id, expected_period):
+            continue
         item = entry_fn(resources, summary)
         if item is not None:
             entries.append(item)
@@ -129,16 +169,16 @@ def _ranked(resources, summaries_key, entry_fn, metric):
     return entries
 
 
-def top_songs(resources):
-    return _ranked(resources, "song-period-summaries", song_entry, "plays")
+def top_songs(resources, expected_period=None):
+    return _ranked(resources, "song-period-summaries", song_entry, "plays", expected_period)
 
 
-def top_artists(resources):
-    return _ranked(resources, "artist-period-summaries", artist_entry, "minutes")
+def top_artists(resources, expected_period=None):
+    return _ranked(resources, "artist-period-summaries", artist_entry, "minutes", expected_period)
 
 
-def top_albums(resources):
-    return _ranked(resources, "album-period-summaries", album_entry, "minutes")
+def top_albums(resources, expected_period=None):
+    return _ranked(resources, "album-period-summaries", album_entry, "minutes", expected_period)
 
 
 def month_entry(month_payload, year, fallback_month):
@@ -229,7 +269,9 @@ def month_entry(month_payload, year, fallback_month):
             error("month-resources-shape", f"resources.artist-period-summaries is {type(month_artists).__name__}, expected an object")
         month_artists = {}
     top_artists = []
-    for s in month_artists.values():
+    for summary_id, s in month_artists.items():
+        if not _in_period(summary_id, ("month", int(year), month_num)):
+            continue
         artist = artist_entry(mres, s)
         if artist is not None:
             top_artists.append({"name": artist["name"], "minutes": artist["minutes"]})
@@ -300,12 +342,13 @@ def canonicalize(reader, generated_date=None):
                 months.append(entry)
         months.sort(key=lambda m: m["month"])
 
+        year_period = ("year", int(year), None)
         years[year] = {
             "minutes": sum(m["minutes"] for m in months),
             "months": months,
-            "topSongs": top_songs(resources),
-            "topArtists": top_artists(resources),
-            "topAlbums": top_albums(resources),
+            "topSongs": top_songs(resources, year_period),
+            "topArtists": top_artists(resources, year_period),
+            "topAlbums": top_albums(resources, year_period),
             "playlist": pick_playlist(resources, year),
         }
 
