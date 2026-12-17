@@ -1,15 +1,9 @@
 {
- "generated": "2026-10-07",
+ "generated": "2026-12-17",
  "years": {
   "2022": {
    "minutes": 25651,
    "months": [
-    {
-     "month": 1,
-     "label": "Jan",
-     "minutes": 0,
-     "artists": []
-    },
     {
      "month": 2,
      "label": "Feb",
@@ -418,7 +412,7 @@
      "title": "Oh Super Nova",
      "artist": "Krish",
      "album": "Ayan (Original Motion Picture Soundtrack)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cf/4b/21/cf4b21a8-0404-e50a-4c2b-56e6894066be/8905574304658.jpg/200x200bb.jpg",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/1a/58/5c1a5859-e634-6e86-d63f-2940ff0b8243/8905574304658.jpg/200x200bb.jpg",
      "plays": 26
     }
    ],
@@ -882,13 +876,6 @@
    ],
    "topSongs": [
     {
-     "title": "Pathala Pathala (From \"Vikram\")",
-     "artist": "Anirudh Ravichander & Kamal Haasan",
-     "album": "Pathala Pathala (From \"Vikram\") - Single",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/54/e7/e254e781-be12-0867-c2cf-c5f72dc95e68/196589173904.jpg/200x200bb.jpg",
-     "plays": 89
-    },
-    {
      "title": "Ariyadha Vayasu",
      "artist": "Ilaiyaraaja",
      "album": "Paruthiveeran (Soundtrack from the Motion Picture)",
@@ -905,8 +892,8 @@
     {
      "title": "Devathaiya Kandein (From \"Kadhal Kondaen\")",
      "artist": "Yuvan Shankar Raja, Harish Raghavendra & Na. Muthukumar",
-     "album": "Hidden Gems - Yuvan Shankar Raja",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/c0/53/10c053e8-009f-da9f-f334-ea36484b8a6a/26UM1IM10194.rgb.jpg/200x200bb.jpg",
+     "album": "Kadhal Varadho",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/c3/29/20c32950-a483-4a60-80bd-acdc5e85efd5/26UM1IM42143.rgb.jpg/200x200bb.jpg",
      "plays": 28
     },
     {
@@ -940,8 +927,8 @@
     {
      "title": "Yaaro (From \"Chennai-600028\")",
      "artist": "Yuvan Shankar Raja, S.P. Balasubrahmanyam, K.S. Chithra & Gangai Amaran",
-     "album": "Evergreen Romantic Hits Tamil",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/37/82/4337825d-4442-0b6c-6513-c1bf34d0f6cc/26UM1IM10193.rgb.jpg/200x200bb.jpg",
+     "album": "Kadhal Varadho",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/c3/29/20c32950-a483-4a60-80bd-acdc5e85efd5/26UM1IM42143.rgb.jpg/200x200bb.jpg",
      "plays": 22
     },
     {
@@ -1004,11 +991,6 @@
    "topArtists": [
     {
      "name": "A.R. Rahman",
-     "minutes": 2034,
-     "plays": 487
-    },
-    {
-     "name": "A.R. Rahman",
      "minutes": 1201,
      "plays": 281
     },
@@ -1060,13 +1042,6 @@
    ],
    "topAlbums": [
     {
-     "name": "Pudhupettai (Original Motion Picture Soundtrack)",
-     "artist": "Yuvan Shankar Raja & Na Muthukumar",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2c/29/01/2c290180-2109-7df1-7359-26f115894b69/cover.jpg/200x200bb.jpg",
-     "minutes": 357,
-     "plays": 82
-    },
-    {
      "name": "The Batman (Original Motion Picture Soundtrack)",
      "artist": "Michael Giacchino",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/33/b9/a5/33b9a53f-4b97-8188-ceb1-49f83109b825/794043210570.jpg/200x200bb.jpg",
@@ -1082,8 +1057,8 @@
     },
     {
      "name": "Dheena (Original Motion Picture Soundtrack) - EP",
-     "artist": "Vaalee, Vijay Sagar & Yuvan Shankar Raja",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/b3/b5/c3b3b519-7b96-76d5-8825-d7902f8d6f94/8901854017928.jpg/200x200bb.jpg",
+     "artist": "Yuvan Shankar Raja, Vaalee & Vijay Sagar",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/55/d3/3c55d3fd-2bbf-5ddd-ac33-45666bcc0bc9/8901854017928.jpg/200x200bb.jpg",
      "minutes": 112,
      "plays": 23
     },
@@ -1109,6 +1084,13 @@
      "plays": 20
     },
     {
+     "name": "The Platinum Collection",
+     "artist": "Queen",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/c7/55/15c755bc-7603-3ce3-e243-e59f1f9863ea/602527724171.jpg/200x200bb.jpg",
+     "minutes": 62,
+     "plays": 17
+    },
+    {
      "name": "Maamannan (Original Motion Picture Soundtrack)",
      "artist": "A.R. Rahman",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0c/09/8a/0c098a98-b6d0-0358-d8d2-06f5118c3ae1/196871203265.jpg/200x200bb.jpg",
@@ -1127,13 +1109,6 @@
      "artist": "A.R. Rahman",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a6/61/2e/a6612e44-e5f1-f4be-74dc-0637b86531d1/196871186285.jpg/200x200bb.jpg",
      "minutes": 58,
-     "plays": 14
-    },
-    {
-     "name": "Dishyum (Original Motion Picture Soundtrack)",
-     "artist": "Vijay Antony",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/df/c9/fcdfc99a-6034-0be5-bdbd-a31c2424474f/728620786998.jpg/200x200bb.jpg",
-     "minutes": 55,
      "plays": 14
     }
    ],
@@ -1494,13 +1469,6 @@
      "plays": 38
     },
     {
-     "title": "Ariyadha Vayasu",
-     "artist": "Ilaiyaraaja",
-     "album": "Paruthiveeran (Soundtrack from the Motion Picture)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/e2/64/0d/e2640d49-4713-07cd-631f-7d8d49d55331/Cover.jpg/200x200bb.jpg",
-     "plays": 37
-    },
-    {
      "title": "Manavaalan Thug",
      "artist": "Dabzee & S.A.",
      "album": "Thallumaala (Original Motion Picture Soundtrack)",
@@ -1595,11 +1563,6 @@
    "topArtists": [
     {
      "name": "A.R. Rahman",
-     "minutes": 1201,
-     "plays": 281
-    },
-    {
-     "name": "A.R. Rahman",
      "minutes": 614,
      "plays": 150
     },
@@ -1650,13 +1613,6 @@
     }
    ],
    "topAlbums": [
-    {
-     "name": "The Batman (Original Motion Picture Soundtrack)",
-     "artist": "Michael Giacchino",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/33/b9/a5/33b9a53f-4b97-8188-ceb1-49f83109b825/794043210570.jpg/200x200bb.jpg",
-     "minutes": 123,
-     "plays": 35
-    },
     {
      "name": "Thallumaala (Original Motion Picture Soundtrack)",
      "artist": "Vishnu Vijay, Dabzee, Mu.Ri & S.A.",
@@ -1844,12 +1800,6 @@
        "minutes": 39
       }
      ]
-    },
-    {
-     "month": 5,
-     "label": "May",
-     "minutes": 0,
-     "artists": []
     },
     {
      "month": 6,
@@ -2043,13 +1993,6 @@
    ],
    "topSongs": [
     {
-     "title": "Illuminati",
-     "artist": "Dabzee",
-     "album": "Aavesham (Original Motion Picture Soundtrack)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/ab/82/3eab8268-4a1d-a04b-7336-a3e583cf8b4c/cover.jpg/200x200bb.jpg",
-     "plays": 40
-    },
-    {
      "title": "Jinguchaa",
      "artist": "Vaishali Samant, Shakthisree Gopalan, Adithya RK, Kamal Haasan & A.R. Rahman",
      "album": "Thug Life (Original Motion Picture Soundtrack)",
@@ -2066,7 +2009,7 @@
     {
      "title": "Pala Palli (From \"Kaduva\")",
      "artist": "Jakes Bejoy, Santhosh Varma, Sreehari Tharayil & Athul Narukara",
-     "album": "Kaduva (Original Motion Picture Soundtrack) - EP",
+     "album": "Kaduva (Original Motion Picture Soundtrack)",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/27/2f/1d272f65-1500-7d7d-6750-4d7b62172713/880009768930.jpg/200x200bb.jpg",
      "plays": 28
     },
@@ -2130,7 +2073,7 @@
      "title": "Thekku Cheemaiyilae",
      "artist": "Mano",
      "album": "Attagasam - EP",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/78/69/6c/78696c6c-645f-09de-fde0-3a323896d13d/886443293137.jpg/200x200bb.jpg",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/f4/e8/d7f4e876-36c7-fc12-16ae-497f9a3c08d3/886443293137.jpg/200x200bb.jpg",
      "plays": 15
     },
     {
@@ -2177,11 +2120,6 @@
      "name": "Yuvan Shankar Raja",
      "minutes": 630,
      "plays": 160
-    },
-    {
-     "name": "A.R. Rahman",
-     "minutes": 614,
-     "plays": 150
     },
     {
      "name": "Santhosh Narayanan",
@@ -2235,11 +2173,11 @@
      "plays": 77
     },
     {
-     "name": "Thallumaala (Original Motion Picture Soundtrack)",
-     "artist": "Vishnu Vijay, Dabzee, Mu.Ri & S.A.",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/cd/4a/c2/cd4ac279-7384-5ea1-7dd4-716f20d2c837/cover.jpg/200x200bb.jpg",
-     "minutes": 112,
-     "plays": 37
+     "name": "Kaduva (Original Motion Picture Soundtrack)",
+     "artist": "Jakes Bejoy, Santhosh Varma, Sreehari Tharayil & Joe Paul",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/27/2f/1d272f65-1500-7d7d-6750-4d7b62172713/880009768930.jpg/200x200bb.jpg",
+     "minutes": 93,
+     "plays": 24
     },
     {
      "name": "Sita Ramam (Tamil) (Extended Version) [Original Motion Picture Soundtrack]",
@@ -2250,8 +2188,8 @@
     },
     {
      "name": "Dheena (Original Motion Picture Soundtrack) - EP",
-     "artist": "Vaalee, Vijay Sagar & Yuvan Shankar Raja",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/b3/b5/c3b3b519-7b96-76d5-8825-d7902f8d6f94/8901854017928.jpg/200x200bb.jpg",
+     "artist": "Yuvan Shankar Raja, Vaalee & Vijay Sagar",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/55/d3/3c55d3fd-2bbf-5ddd-ac33-45666bcc0bc9/8901854017928.jpg/200x200bb.jpg",
      "minutes": 44,
      "plays": 10
     },
@@ -2289,13 +2227,6 @@
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/57/c3/7657c308-e37a-1925-8be2-186a479f90e9/cover.jpg/200x200bb.jpg",
      "minutes": 23,
      "plays": 8
-    },
-    {
-     "name": "Ratchakan (Original Motion Picture Soundtrack)",
-     "artist": "A.R. Rahman, Vairamuthu & VAALI",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/41/3c/fc/413cfcb3-fd83-5cd2-5451-600eedefb5c6/8909561058609.jpg/200x200bb.jpg",
-     "minutes": 22,
-     "plays": 5
     }
    ],
    "playlist": {
@@ -2305,7 +2236,7 @@
    }
   },
   "2026": {
-   "minutes": 12429,
+   "minutes": 15016,
    "months": [
     {
      "month": 1,
@@ -2553,20 +2484,56 @@
     {
      "month": 10,
      "label": "Oct",
-     "minutes": 0,
-     "artists": []
+     "minutes": 1468,
+     "artists": [
+      {
+       "name": "A.R. Rahman",
+       "minutes": 115
+      },
+      {
+       "name": "Anirudh Ravichander",
+       "minutes": 96
+      },
+      {
+       "name": "Yuvan Shankar Raja",
+       "minutes": 92
+      },
+      {
+       "name": "Shankar Mahadevan",
+       "minutes": 61
+      },
+      {
+       "name": "Naresh Iyer",
+       "minutes": 52
+      }
+     ]
     },
     {
      "month": 11,
      "label": "Nov",
-     "minutes": 0,
-     "artists": []
-    },
-    {
-     "month": 12,
-     "label": "Dec",
-     "minutes": 0,
-     "artists": []
+     "minutes": 1119,
+     "artists": [
+      {
+       "name": "Anirudh Ravichander",
+       "minutes": 246
+      },
+      {
+       "name": "Thamizh Aadhavan",
+       "minutes": 245
+      },
+      {
+       "name": "Sai Abhyankkar",
+       "minutes": 91
+      },
+      {
+       "name": "A.R. Rahman",
+       "minutes": 79
+      },
+      {
+       "name": "Vangal Pulla Vicky",
+       "minutes": 72
+      }
+     ]
     }
    ],
    "topSongs": [
@@ -2575,28 +2542,35 @@
      "artist": "Nivas K Prasanna, Arivu, Vedan & Mari Selvaraj",
      "album": "Bison Kaalamaadan (Original Motion Picture Soundtrack)",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/4f/42cb4f4c-d119-80b6-e5f8-8bb0a7af1b64/cover.jpg/200x200bb.jpg",
-     "plays": 63
+     "plays": 66
     },
     {
      "title": "Theekkoluthi",
      "artist": "Nivas K Prasanna & Mari Selvaraj",
      "album": "Bison Kaalamaadan (Original Motion Picture Soundtrack)",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/4f/42cb4f4c-d119-80b6-e5f8-8bb0a7af1b64/cover.jpg/200x200bb.jpg",
-     "plays": 56
+     "plays": 61
     },
     {
-     "title": "Kotha Raja",
-     "artist": "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida & Resmi Sateesh",
-     "album": "King of Kotha (Tamil) [Original Motion Picture Soundtrack]",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/dd/45/4a/dd454a48-c7a9-6311-4d36-18e52880c453/196871413428.jpg/200x200bb.jpg",
-     "plays": 50
+     "title": "Putaapu Gang",
+     "artist": "Anirudh Ravichander & Thamizh Aadhavan",
+     "album": "Jailer 2 (Original Motion Picture Soundtrack)",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/61/88/476188e2-5cd5-2320-8f0b-f9cd978560fd/885288695823.jpg/200x200bb.jpg",
+     "plays": 56
     },
     {
      "title": "Thennaadu",
      "artist": "Nivas K Prasanna, Sathyan Mahalingam & Mari Selvaraj",
      "album": "Bison Kaalamaadan (Original Motion Picture Soundtrack)",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/4f/42cb4f4c-d119-80b6-e5f8-8bb0a7af1b64/cover.jpg/200x200bb.jpg",
-     "plays": 50
+     "plays": 53
+    },
+    {
+     "title": "Kotha Raja",
+     "artist": "Jakes Bejoy, Asal Kolaar, Dabzee, Roll Rida & Resmi Sateesh",
+     "album": "King of Kotha (Tamil) [Original Motion Picture Soundtrack]",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/dd/45/4a/dd454a48-c7a9-6311-4d36-18e52880c453/196871413428.jpg/200x200bb.jpg",
+     "plays": 51
     },
     {
      "title": "Singari",
@@ -2606,24 +2580,24 @@
      "plays": 46
     },
     {
-     "title": "Jinguchaa",
-     "artist": "Vaishali Samant, Shakthisree Gopalan, Adithya RK, Kamal Haasan & A.R. Rahman",
-     "album": "Thug Life (Original Motion Picture Soundtrack)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/c8/a1/13c8a1b1-ee55-9a0c-7bcd-4cdb3537bcc9/199350875397.jpg/200x200bb.jpg",
-     "plays": 29
+     "title": "The One (From \"Retro\")",
+     "artist": "Sid Sriram, Santhosh Narayanan, SVDP & Vivek",
+     "album": "The One (From \"Retro\") - Single",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/53/ab/e353ab4a-53c7-35ca-70f1-35ce24d2f89e/8903431060945_cover.jpg/200x200bb.jpg",
+     "plays": 31
     },
     {
      "title": "Vari Vari (Unna Kaadhaliche)",
      "artist": "Dhee",
      "album": "Vari Vari (Unna Kaadhaliche) - Single",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/7b/60/037b60ae-5f5b-7141-ddd5-2f34ca1f00ee/26UMGIM36759.rgb.jpg/200x200bb.jpg",
-     "plays": 29
+     "plays": 30
     },
     {
-     "title": "The One (From \"Retro\")",
-     "artist": "Sid Sriram, Santhosh Narayanan, SVDP & Vivek",
-     "album": "The One (From \"Retro\") - Single",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/53/ab/e353ab4a-53c7-35ca-70f1-35ce24d2f89e/8903431060945_cover.jpg/200x200bb.jpg",
+     "title": "God Mode (From \"Karuppu\")",
+     "artist": "Sai Abhyankkar, Gana Muthu & Vishnu Edavan",
+     "album": "God Mode (From \"Karuppu\") - Single",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/af/6b/caaf6be8-425c-acf5-b3e0-c4f097e2432d/cover.jpg/200x200bb.jpg",
      "plays": 29
     },
     {
@@ -2631,6 +2605,20 @@
      "artist": "Jangi Reddy, Arjun Chandy, Anirudh Ravichander & Kasarla Shyam",
      "album": "Aaya Sher (From \"The Paradise\") - Single",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/f3/b5/16f3b5b2-c5f1-cfc1-bb63-1f716b7a0b9f/820200469984.jpg/200x200bb.jpg",
+     "plays": 29
+    },
+    {
+     "title": "Kurumugil",
+     "artist": "Vishal Chandrashekar & Sai Vignesh",
+     "album": "Sita Ramam (Tamil) (Extended Version) [Original Motion Picture Soundtrack]",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/97/44/2c/97442cdd-e46f-e302-dfa8-4a90a1a8e5d7/196589460226.jpg/200x200bb.jpg",
+     "plays": 27
+    },
+    {
+     "title": "Chi Pae Thu",
+     "artist": "Santhosh Narayanan & Vaaheesan Rasaiya",
+     "album": "Chi Pae Thu - Single",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/63/8f/05638f88-6976-1f64-c08d-3df10ddf042f/199538290769.jpg/200x200bb.jpg",
      "plays": 27
     },
     {
@@ -2641,17 +2629,17 @@
      "plays": 26
     },
     {
-     "title": "Kurumugil",
-     "artist": "Vishal Chandrashekar & Sai Vignesh",
-     "album": "Sita Ramam (Tamil) (Extended Version) [Original Motion Picture Soundtrack]",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/97/44/2c/97442cdd-e46f-e302-dfa8-4a90a1a8e5d7/196589460226.jpg/200x200bb.jpg",
+     "title": "Vaadi Vaadi",
+     "artist": "Vijay & Devi Sri Prasad",
+     "album": "Sachien (Original Motion Picture Soundtrack) - EP",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/65/09/7b6509bd-5ebb-506d-4215-c063c3baebd4/1941570744040.jpg/200x200bb.jpg",
      "plays": 25
     },
     {
-     "title": "God Mode (From \"Karuppu\")",
-     "artist": "Sai Abhyankkar, Gana Muthu & Vishnu Edavan",
-     "album": "God Mode (From \"Karuppu\") - Single",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/af/6b/caaf6be8-425c-acf5-b3e0-c4f097e2432d/cover.jpg/200x200bb.jpg",
+     "title": "Naan Erikarai(Ilayaraja)",
+     "artist": "Ilaiyaraaja",
+     "album": "Chinna Thayee (Original Motion Picture Soundtrack)",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/7d/c2/027dc259-7dd5-8293-d402-586e9e5600c8/3614977928426.jpg/200x200bb.jpg",
      "plays": 25
     },
     {
@@ -2660,91 +2648,58 @@
      "album": "KALYANI - Single",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/44/28/fd4428aa-47fa-1dc1-83d6-f416731bc327/25UM1IM78684.rgb.jpg/200x200bb.jpg",
      "plays": 25
-    },
-    {
-     "title": "Chi Pae Thu",
-     "artist": "Santhosh Narayanan & Vaaheesan Rasaiya",
-     "album": "Chi Pae Thu - Single",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/63/8f/05638f88-6976-1f64-c08d-3df10ddf042f/199538290769.jpg/200x200bb.jpg",
-     "plays": 25
-    },
-    {
-     "title": "Naan Erikarai(Ilayaraja)",
-     "artist": "Ilaiyaraaja",
-     "album": "Chinna Thayee (Original Motion Picture Soundtrack)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/02/7d/c2/027dc259-7dd5-8293-d402-586e9e5600c8/3614977928426.jpg/200x200bb.jpg",
-     "plays": 24
-    },
-    {
-     "title": "Oorum Blood",
-     "artist": "Sai Abhyankkar, bebhumika, Deepthi Suresh & Paal Dabba",
-     "album": "Dude (Original Motion Picture Soundtrack)",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/57/c3/7657c308-e37a-1925-8be2-186a479f90e9/cover.jpg/200x200bb.jpg",
-     "plays": 24
-    },
-    {
-     "title": "Hey Sita Hey Rama",
-     "artist": "Vishal Chandrashekar, S.P. Charan & Sinduri",
-     "album": "Sita Ramam (Tamil) (Extended Version) [Original Motion Picture Soundtrack]",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/97/44/2c/97442cdd-e46f-e302-dfa8-4a90a1a8e5d7/196589460226.jpg/200x200bb.jpg",
-     "plays": 22
     }
    ],
    "topArtists": [
     {
-     "name": "A.R. Rahman",
-     "minutes": 1218,
-     "plays": 296
+     "name": "Anirudh Ravichander",
+     "minutes": 1238,
+     "plays": 400
     },
     {
      "name": "Nivas K Prasanna",
-     "minutes": 1007,
-     "plays": 201
-    },
-    {
-     "name": "Mari Selvaraj",
-     "minutes": 856,
-     "plays": 174
+     "minutes": 1112,
+     "plays": 221
     },
     {
      "name": "A.R. Rahman",
-     "minutes": 781,
-     "plays": 186
+     "minutes": 1069,
+     "plays": 259
     },
     {
-     "name": "Anirudh Ravichander",
-     "minutes": 664,
-     "plays": 203
+     "name": "Mari Selvaraj",
+     "minutes": 916,
+     "plays": 185
     },
     {
      "name": "Santhosh Narayanan",
-     "minutes": 534,
-     "plays": 144
+     "minutes": 688,
+     "plays": 188
     },
     {
      "name": "Ilaiyaraaja",
-     "minutes": 442,
-     "plays": 122
+     "minutes": 673,
+     "plays": 176
     },
     {
-     "name": "Vedan",
-     "minutes": 404,
-     "plays": 98
+     "name": "Yuvan Shankar Raja",
+     "minutes": 546,
+     "plays": 148
     },
     {
      "name": "Sai Abhyankkar",
-     "minutes": 400,
-     "plays": 123
-    },
-    {
-     "name": "Asal Kolaar",
-     "minutes": 391,
-     "plays": 113
+     "minutes": 529,
+     "plays": 163
     },
     {
      "name": "Harris Jayaraj",
-     "minutes": 389,
-     "plays": 94
+     "minutes": 526,
+     "plays": 126
+    },
+    {
+     "name": "G.V. Prakash Kumar",
+     "minutes": 504,
+     "plays": 131
     }
    ],
    "topAlbums": [
@@ -2754,13 +2709,6 @@
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/4f/42cb4f4c-d119-80b6-e5f8-8bb0a7af1b64/cover.jpg/200x200bb.jpg",
      "minutes": 480,
      "plays": 99
-    },
-    {
-     "name": "Thug Life (Original Motion Picture Soundtrack)",
-     "artist": "A.R. Rahman, Kamal Haasan, Shuba, Siva Ananth, Karthik Netha, Prashanth Venkat, Paal Dabba & thoughtsfornow",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/c8/a1/13c8a1b1-ee55-9a0c-7bcd-4cdb3537bcc9/199350875397.jpg/200x200bb.jpg",
-     "minutes": 249,
-     "plays": 63
     },
     {
      "name": "Sita Ramam (Tamil) (Extended Version) [Original Motion Picture Soundtrack]",
@@ -2777,6 +2725,13 @@
      "plays": 26
     },
     {
+     "name": "Jailer 2 (Original Motion Picture Soundtrack)",
+     "artist": "Vignesh Shivan, Thamizh Aadhavan, Anirudh Ravichander, Ritesh G Rao, Arunraja Kamaraj, Super Subu & HEISENBERG",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/61/88/476188e2-5cd5-2320-8f0b-f9cd978560fd/885288695823.jpg/200x200bb.jpg",
+     "minutes": 93,
+     "plays": 39
+    },
+    {
      "name": "Dude (Original Motion Picture Soundtrack)",
      "artist": "Sai Abhyankkar",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/57/c3/7657c308-e37a-1925-8be2-186a479f90e9/cover.jpg/200x200bb.jpg",
@@ -2784,18 +2739,18 @@
      "plays": 22
     },
     {
+     "name": "Muthumani (From \"Dorothy\") - Single",
+     "artist": "Ilaiyaraaja & Shweta Mohan",
+     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/7f/c7/567fc7f1-ed85-c8f8-46b2-3a8bf61752f6/196874735886.jpg/200x200bb.jpg",
+     "minutes": 67,
+     "plays": 14
+    },
+    {
      "name": "Anbe Aaruyire (Original Motion Picture Soundtrack)",
      "artist": "A.R. Rahman & Vaali",
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/ca/2d/baca2d50-775f-70dc-0cf3-f3a69a374461/26UMGIM10534.rgb.jpg/200x200bb.jpg",
      "minutes": 61,
      "plays": 13
-    },
-    {
-     "name": "Muthumani (From \"Dorothy\") - Single",
-     "artist": "Ilaiyaraaja & Shweta Mohan",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/7f/c7/567fc7f1-ed85-c8f8-46b2-3a8bf61752f6/196874735886.jpg/200x200bb.jpg",
-     "minutes": 57,
-     "plays": 12
     },
     {
      "name": "Aaya Sher (From \"The Paradise\") - Single",
@@ -2817,13 +2772,6 @@
      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/54/a0/56/54a05623-5ca8-1734-8508-c9d9e3e36b14/0610708164371.png/200x200bb.jpg",
      "minutes": 36,
      "plays": 9
-    },
-    {
-     "name": "The One (From \"Retro\") - Single",
-     "artist": "Sid Sriram, Santhosh Narayanan, SVDP & Vivek",
-     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/53/ab/e353ab4a-53c7-35ca-70f1-35ce24d2f89e/8903431060945_cover.jpg/200x200bb.jpg",
-     "minutes": 35,
-     "plays": 10
     }
    ],
    "playlist": {
