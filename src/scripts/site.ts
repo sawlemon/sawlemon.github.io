@@ -249,55 +249,7 @@ if (badge && fine && !reduced) {
   });
 }
 
-/* horizontal work gallery */
-const work = document.querySelector<HTMLElement>('[data-work]');
-if (work) {
-  const pin = work.querySelector<HTMLElement>('[data-work-pin]')!;
-  const track = work.querySelector<HTMLElement>('[data-work-track]')!;
-  const bar = work.querySelector<HTMLElement>('[data-work-bar]')!;
-  const count = work.querySelector<HTMLElement>('[data-work-count]')!;
-  let dist = 0;
-  let enabled = false;
-  const layout = () => {
-    enabled = innerWidth >= 900 && innerHeight >= 680 && !reduced && !staticMode;
-    work.classList.toggle('no-pin', !enabled);
-    if (enabled) {
-      track.style.transform = '';
-      const clipped = [...track.querySelectorAll<HTMLElement>('.proj-body')].some((b) => b.scrollHeight > b.clientHeight + 2);
-      if (clipped) {
-        enabled = false;
-        work.classList.add('no-pin');
-      }
-    }
-    if (!enabled) {
-      work.style.height = '';
-      track.style.transform = '';
-      return;
-    }
-    dist = Math.max(0, track.scrollWidth - innerWidth);
-    work.style.height = `${dist + innerHeight}px`;
-    move();
-  };
-  const move = () => {
-    if (!enabled) return;
-    const p = clamp(-work.getBoundingClientRect().top / (work.offsetHeight - innerHeight || 1));
-    track.style.transform = `translate3d(${-p * dist}px, 0, 0)`;
-    bar.style.transform = `scaleX(${p})`;
-    count.textContent = String(Math.min(3, Math.max(1, Math.ceil(p * 3.2)))).padStart(2, '0');
-  };
-  track.addEventListener('focusin', (e) => {
-    if (!enabled) return;
-    const panel = (e.target as HTMLElement).closest<HTMLElement>('.proj, .work-intro');
-    if (!panel) return;
-    pin.scrollLeft = 0;
-    const x = clamp(panel.offsetLeft - innerWidth * 0.1, 0, dist);
-    scrollTo({ top: work.offsetTop + (x / (dist || 1)) * (work.offsetHeight - innerHeight), behavior: 'instant' as ScrollBehavior });
-  });
-  layout();
-  onScroll.push(move);
-  addEventListener('resize', layout);
-  document.fonts?.ready.then(layout);
-}
+/* work gallery: stacked layout (no pinned horizontal scroll) */
 
 /* slot word */
 const slot = document.querySelector<HTMLElement>('[data-slot]');
