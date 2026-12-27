@@ -1,7 +1,7 @@
 // Site behaviour. Every page renders and reads fine without this file; it only
 // enhances: theme, dock + index overlay, fit-to-width type, reveals, count-ups,
-// the scroll-lit manifesto, badge tilt, the pinned projects gallery, the
-// cycling connect word, the books view toggle and the music year tabs.
+// the scroll-lit manifesto, badge tilt,
+// the cycling connect word, the books view toggle and the music year tabs.
 const root = document.documentElement;
 const page = document.body.dataset.page as 'home' | 'books' | 'music' | 'blog';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -248,8 +248,6 @@ if (badge && fine && !reduced) {
     badge.style.setProperty('--ry', '0deg');
   });
 }
-
-/* work gallery: stacked layout (no pinned horizontal scroll) */
 
 /* slot word */
 const slot = document.querySelector<HTMLElement>('[data-slot]');

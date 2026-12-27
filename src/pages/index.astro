@@ -74,13 +74,12 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
     </section>
 
     <section id="projects" class="work wrap" aria-labelledby="work-title">
-      <div class="work-pin">
-        <div class="work-track">
-          <div class="work-intro">
-            <p class="sec-num">02 — Selected Work</p>
-            <h2 id="work-title" class="sec-title">Selected Work</h2>
-            <p>Three projects I built — a bill-splitting app with UPI payments, an LLM evaluation dashboard, and the agent tooling behind it.</p>
-          </div>
+      <div class="work-track">
+        <div class="work-intro">
+          <p class="sec-num">02 — Selected Work</p>
+          <h2 id="work-title" class="sec-title">Selected Work</h2>
+          <p>Three projects I built — a bill-splitting app with UPI payments, an LLM evaluation dashboard, and the agent tooling behind it.</p>
+        </div>
           {projects.map((project, i) => (
             <article class="proj">
               {i === 0 && (
@@ -90,7 +89,7 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
                 </div>
               )}
               <div class="proj-visual">
-                {i === 0 ? (
+                {project.visual === 'jipay' ? (
                   <div class="jipay-visual" aria-hidden="true">
                     <div class="jipay-pane">
                       <div class="pane-head"><span>split.sawlemon.fyi</span><span>demo data</span></div>
@@ -105,22 +104,21 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
                     <div class="jipay-pane">
                       <div class="pane-head"><span>who pays whom</span><span>settled</span></div>
                       <div class="jipay-rows">
-                        <span>Arun → Meera<i>₹525</i></span>
-                        <span>Kavya → Meera<i>₹375</i></span>
-                        <span>Rohan → Arun<i>₹450</i></span>
-                        <span>Meera → Kavya<i>₹75</i></span>
+                        <span>Arun → Meera<i>₹37.50</i></span>
+                        <span>Kavya → Meera<i>₹187.50</i></span>
+                        <span>Rohan → Meera<i>₹337.50</i></span>
                       </div>
                       <div class="pane-flow">pay with <b>any UPI app</b></div>
                     </div>
                   </div>
-                ) : i === 2 ? (
+                ) : project.visual === 'skills' ? (
                   <div class="support-visual" aria-hidden="true">
                     <div class="visual-pane"><div class="pane-head"><span>sawlemon/llm-skills</span><span>main</span></div><div class="tree"><span><b>skills/hill-climb/</b><i>SKILL.md</i></span><span>scripts/codex_learning_extractor.py</span><span><b>tools/cherry-hillclimb/</b><i>apply.mjs</i></span><span>lib/cdp.mjs</span></div><div class="pane-flow">extract → <b>review</b> → apply → verify</div></div>
                     <div class="visual-pane"><div class="pane-head"><span>what the skills do</span><span>84 commits</span></div><div class="tree"><span><b>Hindsight</b> memory protocol</span><span>learning extraction w/ <i>evidence gates</i></span><span>prompt drift detection</span><span>snapshots + rollback</span></div><div class="pane-flow">Claude Code · Codex · ZCode · Cherry Studio</div></div>
                   </div>
                 ) : (
                   <div class="frame landscape">
-                    <img src={project.preview!.src} alt={project.preview!.alt} width={project.preview!.width} height={project.preview!.height} loading={i === 1 ? 'eager' : 'lazy'} decoding="async" />
+                    <img src={project.preview.src} alt={project.preview.alt} width={project.preview.width} height={project.preview.height} loading={project.visual === 'image' && project.title === 'LLM Report Card' ? 'eager' : 'lazy'} decoding="async" />
                   </div>
                 )}
               </div>
@@ -136,8 +134,7 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
 
