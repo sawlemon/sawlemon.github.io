@@ -1,8 +1,11 @@
 #!/bin/sh
 # Monthly unattended Apple Music Replay refresh.
 #
-# Invoked by the launchd job in scripts/launchd/com.sawlemon.music-refresh.plist
-# (installed to ~/Library/LaunchAgents/). Aligns local main with origin/main,
+# Invoked by the OpenCode automation "Monthly Apple Music portfolio refresh"
+# (cron: 5th monthly, 10:00; shell action). A launchd job cannot run this:
+# the repo lives under ~/Downloads, which TCC denies to launchd-spawned
+# processes ("Operation not permitted" on any repo access). Aligns local
+# main with origin/main,
 # then runs the pipeline's default auto-publish path (fetch, validate,
 # canonicalize, commit only src/data/music.json, push main). Refuses — with a
 # log line and a notification — on a dirty tree, wrong branch, or diverged
