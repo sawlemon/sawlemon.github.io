@@ -231,7 +231,10 @@ section { position: relative; }
 }
 .proj-visual { position: relative; background: var(--bg-2); overflow: hidden; min-height: 300px; }
 .proj-visual .frame { position: absolute; inset: 1.6rem 0 0 1.6rem; border-radius: 14px 0 0 0; overflow: hidden; box-shadow: -12px -12px 40px -18px rgba(0, 0, 0, .4); transition: transform .8s var(--ease); }
-.proj:hover .frame { transform: translate(-6px, -6px); }
+.proj-visual { transition: transform .8s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .proj:hover .proj-visual { transform: translate(-6px, -6px); }
+}
 .proj-visual .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .proj-visual .frame.landscape { inset: 1.6rem; border-radius: 14px; }
 .proj-body { padding: clamp(1.4rem, 2.5vw, 2.2rem); display: flex; flex-direction: column; gap: .9rem; min-height: 0; }
@@ -250,11 +253,11 @@ section { position: relative; }
 @media (max-width: 860px) { .sticker { display: none; } }
 
 /* llm-skills code visual */
-.support-visual { position: absolute; inset: 0; padding: 1.6rem 1.4rem 1.4rem; display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; background: #121210; }
+.support-visual { position: absolute; inset: 0; padding: 1.6rem 1.4rem 1.4rem; display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; background: #121210; transition: transform .8s var(--ease); }
 .visual-pane { background: #1d1c18; border: 1px solid #34312a; border-radius: 12px; padding: 1rem; color: #d8d3c4; font: .72rem/1.7 var(--mono); display: flex; flex-direction: column; gap: .7rem; min-height: 0; min-width: 0; }
 .tree { overflow-wrap: anywhere; }
 /* jipay mock split visual (fake data, no real app data) */
-.jipay-visual { position: absolute; inset: 0; padding: 1.6rem 1.4rem 1.4rem; display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; background: #121210; }
+.jipay-visual { position: absolute; inset: 0; padding: 1.6rem 1.4rem 1.4rem; display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; background: #121210; transition: transform .8s var(--ease); }
 .jipay-pane { background: #1d1c18; border: 1px solid #34312a; border-radius: 12px; padding: 1rem; color: #d8d3c4; font: .78rem/1.7 var(--mono); display: flex; flex-direction: column; gap: .7rem; min-height: 0; min-width: 0; }
 .jipay-rows { display: grid; gap: .3rem; margin-top: .2rem; }
 .jipay-rows span { display: flex; justify-content: space-between; gap: 1rem; }
@@ -616,11 +619,14 @@ section { position: relative; }
   .meter .v { display: none; }
   .meter .m { font-size: .62rem; }
 }
+@media (max-width: 1180px) {
+  /* iPad band: the wide name leaves no room for the absolute CTA, so stack it below */
+  .hero-cta { position: static; margin-top: 1.8rem; }
+}
 @media (max-width: 560px) {
   .hero { padding-top: 6rem; }
   .hero-slice { width: 118vw; right: -42vw; top: 8vh; }
   .hero-name .l2 { text-align: left; }
-  .hero-cta { position: static; margin-top: 1.8rem; }
   .scroll-cue { display: none; }
   .tile-music > *:not(.vinyl), .tile-reading > *:not(.shelf-mini) { max-width: 100%; }
   .vinyl { width: 180px; margin-top: 0; top: auto; bottom: -60px; right: -50px; }
