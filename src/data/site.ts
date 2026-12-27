@@ -1,16 +1,9 @@
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  preview?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
-  href?: string;
-  sourceHref?: string;
-};
+type Preview = { src: string; alt: string; width: number; height: number };
+
+export type Project =
+  | { title: string; description: string; tags: string[]; visual: 'jipay'; href?: string; sourceHref?: string }
+  | { title: string; description: string; tags: string[]; visual: 'skills'; href?: string; sourceHref?: string }
+  | { title: string; description: string; tags: string[]; visual: 'image'; preview: Preview; href?: string; sourceHref?: string };
 
 export const site = {
   name: 'Solomon Raj A',
@@ -64,9 +57,17 @@ export const interestGroups = [
 
 export const projects: Project[] = [
   {
+    title: 'JiPay',
+    description: 'Split bills with friends and settle up with any UPI app. One organiser creates a split, everyone adds what they spent, and the app works out the simplest payments — then each person pays from whichever UPI app they like.',
+    tags: ['Bill splitting', 'UPI payments', 'Mobile-first'],
+    visual: 'jipay',
+    href: 'https://split.sawlemon.fyi'
+  },
+  {
     title: 'LLM Report Card',
     description: 'A Markdown-driven report card of first-hand observations on LLM models and harnesses — not benchmarks. One Markdown file is the source of truth, validated at build time. Pick a model, harness and effort for the task at hand, flip through model cards, compare two models head to head, and see what 30 days of real token usage cost.',
     tags: ['LLM evaluation', 'React', 'Vite', 'GitHub Pages'],
+    visual: 'image',
     preview: {
       src: '/images/llm-report-card-preview.jpg',
       alt: 'LLM Report Card home view asking what we are building today, with task buttons and a slot-machine style picker that suggests a model, harness, effort level and role',
@@ -80,19 +81,8 @@ export const projects: Project[] = [
     title: 'LLM Skills',
     description: 'A library of reusable agent skills and prompt-improvement tooling for Claude Code, Codex, ZCode, and Cherry Studio — with evidence-gated learning extraction and review-before-apply workflows.',
     tags: ['Prompt engineering', 'MCP', 'Node.js', 'Python'],
+    visual: 'skills',
     sourceHref: 'https://github.com/sawlemon/llm-skills'
-  },
-  {
-    title: 'ReadyMe',
-    description: 'A browser-only MCQ practice app that loads JSON question banks with Guided and Exam modes, instant answer feedback, and score review. One HTML file, zero dependencies.',
-    tags: ['Vanilla JavaScript', 'JSON', 'Browser app'],
-    preview: {
-      src: '/images/readyme-quiz.jpg',
-      alt: 'ReadyMe guided quiz showing a multiple-choice question with the wrong answer highlighted red, the correct answer green, and an explanation below',
-      width: 1400,
-      height: 1620
-    },
-    sourceHref: 'https://github.com/sawlemon/readyme'
   }
 ];
 

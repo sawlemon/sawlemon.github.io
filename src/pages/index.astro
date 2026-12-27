@@ -73,15 +73,13 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
       </div>
     </section>
 
-    <section id="projects" class="work" aria-labelledby="work-title" data-work>
-      <div class="work-pin" data-work-pin>
-        <div class="work-track" data-work-track>
-          <div class="work-intro">
-            <p class="sec-num">02 — Selected Work</p>
-            <h2 id="work-title" class="sec-title">Selected<br />Work</h2>
-            <p>Three open-source projects I built — an LLM evaluation dashboard, the agent tooling behind it, and a small exam-prep app.</p>
-            <span class="work-hint mono"><svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" /></svg>Keep scrolling</span>
-          </div>
+    <section id="projects" class="work wrap" aria-labelledby="work-title">
+      <div class="work-track">
+        <div class="work-intro">
+          <p class="sec-num">02 — Selected Work</p>
+          <h2 id="work-title" class="sec-title">Selected Work</h2>
+          <p>Three projects I built — a bill-splitting app with UPI payments, an LLM evaluation dashboard, and the agent tooling behind it.</p>
+        </div>
           {projects.map((project, i) => (
             <article class="proj">
               {i === 0 && (
@@ -91,14 +89,36 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
                 </div>
               )}
               <div class="proj-visual">
-                {i === 1 ? (
+                {project.visual === 'jipay' ? (
+                  <div class="jipay-visual" aria-hidden="true">
+                    <div class="jipay-pane">
+                      <div class="pane-head"><span>split.sawlemon.fyi</span><span>demo data</span></div>
+                      <div class="jipay-rows">
+                        <span><b>Meera</b><i>₹1,200</i></span>
+                        <span><b>Arun</b><i>₹600</i></span>
+                        <span><b>Kavya</b><i>₹450</i></span>
+                        <span><b>Rohan</b><i>₹300</i></span>
+                      </div>
+                      <div class="pane-flow">total <b>₹2,550</b> · 4 people</div>
+                    </div>
+                    <div class="jipay-pane">
+                      <div class="pane-head"><span>who pays whom</span><span>settled</span></div>
+                      <div class="jipay-rows">
+                        <span>Arun → Meera<i>₹37.50</i></span>
+                        <span>Kavya → Meera<i>₹187.50</i></span>
+                        <span>Rohan → Meera<i>₹337.50</i></span>
+                      </div>
+                      <div class="pane-flow">pay with <b>any UPI app</b></div>
+                    </div>
+                  </div>
+                ) : project.visual === 'skills' ? (
                   <div class="support-visual" aria-hidden="true">
                     <div class="visual-pane"><div class="pane-head"><span>sawlemon/llm-skills</span><span>main</span></div><div class="tree"><span><b>skills/hill-climb/</b><i>SKILL.md</i></span><span>scripts/codex_learning_extractor.py</span><span><b>tools/cherry-hillclimb/</b><i>apply.mjs</i></span><span>lib/cdp.mjs</span></div><div class="pane-flow">extract → <b>review</b> → apply → verify</div></div>
                     <div class="visual-pane"><div class="pane-head"><span>what the skills do</span><span>84 commits</span></div><div class="tree"><span><b>Hindsight</b> memory protocol</span><span>learning extraction w/ <i>evidence gates</i></span><span>prompt drift detection</span><span>snapshots + rollback</span></div><div class="pane-flow">Claude Code · Codex · ZCode · Cherry Studio</div></div>
                   </div>
                 ) : (
-                  <div class:list={['frame', { portrait: i === 2 }]}>
-                    <img src={project.preview!.src} alt={project.preview!.alt} width={project.preview!.width} height={project.preview!.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  <div class="frame landscape">
+                    <img src={project.preview.src} alt={project.preview.alt} width={project.preview.width} height={project.preview.height} loading={project.visual === 'image' && project.title === 'LLM Report Card' ? 'eager' : 'lazy'} decoding="async" />
                   </div>
                 )}
               </div>
@@ -114,9 +134,7 @@ const monthYear = (d: Date) => d.toLocaleDateString('en', { month: 'short', year
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-        <div class="work-progress mono" aria-hidden="true"><span data-work-count>01</span><span class="bar"><i data-work-bar></i></span><span>{String(projects.length).padStart(2, '0')}</span></div>
+        ))}
       </div>
     </section>
 
