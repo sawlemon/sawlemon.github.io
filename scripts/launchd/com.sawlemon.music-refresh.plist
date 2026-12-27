@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Monthly Apple Music Replay refresh. Install:
+       cp scripts/launchd/com.sawlemon.music-refresh.plist ~/Library/LaunchAgents/
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sawlemon.music-refresh.plist
+     Runs on the 5th of each month at 10:00 local time (by then Apple has
+     published the previous month — December data appears in early January).
+     If the Mac is asleep at trigger time, launchd runs it on wake. Logs:
+     ~/Library/Logs/sawlemon-music-refresh/ -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sawlemon.music-refresh</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>/Users/sala/Downloads/Personal/Projects/sawlemon.github.io/scripts/music-refresh-monthly.sh</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Day</key>
+        <integer>5</integer>
+        <key>Hour</key>
+        <integer>10</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/Users/sala/Library/Logs/sawlemon-music-refresh/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/sala/Library/Logs/sawlemon-music-refresh/launchd.err.log</string>
+</dict>
+</plist>

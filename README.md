@@ -192,6 +192,10 @@ npm run music:refresh -- --skip-fetch --no-push
 
 Replay snapshots are stored under `${REPLAY_DIR:-/tmp/replay}/runs/` and retain only the newest three completed runs by default. Raw responses never enter Git. The persistent browser profile is stored under `scripts/refresh-music/.profile/` and ignored by Git. See [`scripts/refresh-music/README.md`](scripts/refresh-music/README.md) for flags, rollback behavior, and script-specific notes.
 
+### Monthly automation
+
+A launchd job (`scripts/launchd/com.sawlemon.music-refresh.plist`, installed to `~/Library/LaunchAgents/`) runs `scripts/music-refresh-monthly.sh` on the 5th of each month at 10:00 — late enough that Apple has published the previous month (December data appears in early January). The wrapper fast-forwards a clean, on-`main` checkout to `origin/main`, then runs the default auto-publish refresh; it refuses on a dirty tree or diverged `main`. Logs land in `~/Library/Logs/sawlemon-music-refresh/` (`latest.log`), and failures raise a macOS notification. The headed Chromium profile must still be authorized — if Apple sign-in expires, sign in once in the window the run opens. Set `MUSIC_REFRESH_MONTHLY_DRY_RUN=1` to exercise only the wrapper's preflight/alignment checks.
+
 ## Refresh the books data
 
 The books page reads [`src/data/books.json`](src/data/books.json). Do not hand-edit that file. BookOrbit (on hplaptop) is the reading tracker; the monthly Robin job `portfolio-books-monthly` (1st 09:15, in `sawlemon/homelab`) queries BookOrbit for `read`/`reading` books, regenerates this file, and pushes `main` — the push triggers the Pages deploy. For a local re-run, export the same JSON array from BookOrbit's database and run:
