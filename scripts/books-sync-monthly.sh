@@ -11,9 +11,24 @@
 # PAT: uses this Mac's existing gh/SSH auth (git@github.com via
 # ~/.ssh/id_ed25519_sawlemon).
 #
+# Pass --quiet to suppress all Signal notifications (success and failure);
+# the PR, logs and exit status are unchanged. Used by the scheduled OpenCode
+# job so it runs without any proactive notification.
+#
 # Set BOOKS_SYNC_DRY_RUN=1 to only fetch + merge in memory and report;
 # nothing is written, committed, or pushed.
 set -u
+
+QUIET=0
+if [ "$#" -gt 1 ]; then
+    echo "usage: $0 [--quiet]" >&2
+    exit 2
+fi
+case "${1:-}" in
+    --quiet) QUIET=1 ;;
+    "") ;;
+    *) echo "usage: $0 [--quiet]" >&2; exit 2 ;;
+esac
 
 REPO="/Users/sala/Downloads/Personal/Projects/sawlemon.github.io"
 LOG_DIR="$HOME/Library/Logs/sawlemon-books-sync"
@@ -29,6 +44,9 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S %z') monthly books sync ==="
 
 notify() {
     # Best-effort Signal via hplaptop; never fail the run over it.
+    if [ "$QUIET" = "1" ]; then
+        return 0
+    fi
     printf '%s\n' "$1" | ssh -o BatchMode=yes -o ConnectTimeout=10 hplaptop \
         '$HOME/scripts/signal-owner-send.py' >/dev/null 2>&1 || true
 }
